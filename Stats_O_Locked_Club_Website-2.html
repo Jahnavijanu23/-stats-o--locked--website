@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stats O'Locked Club</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg1:#0f2027;
+--bg2:#203a43;
+--bg3:#2c5364;
+--glass:rgba(255,255,255,0.08);
+--text:white;
+--accent:#00ffd5;
+--shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(-45deg,var(--bg1),var(--bg2),var(--bg3));
+background-size:400% 400%;
+animation:gradientMove 12s ease infinite;
+color:var(--text);
+scroll-behavior:smooth;
+overflow-x:hidden;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 40px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(25px);
+border-bottom:1px solid rgba(255,255,255,0.1);
+z-index:1000;
+}
+
+nav a{
+color:var(--text);
+text-decoration:none;
+margin:0 15px;
+font-weight:500;
+transition:0.3s;
+}
+
+nav a:hover{
+color:var(--accent);
+text-shadow:0 0 10px var(--accent);
+}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+padding:0 20px;
+}
+
+.hero h1{
+font-size:56px;
+background:linear-gradient(90deg,#ffffff,#00ffd5);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:fadeIn 1.5s ease forwards;
+}
+
+.hero p{
+max-width:700px;
+margin-top:20px;
+opacity:0.85;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(30px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.floating{
+position:absolute;
+width:300px;
+height:300px;
+background:var(--accent);
+opacity:0.1;
+border-radius:50%;
+animation:float 8s infinite alternate ease-in-out;
+}
+
+@keyframes float{
+from{transform:translateY(-40px)}
+to{transform:translateY(40px)}
+}
+
+.btn{
+margin-top:30px;
+background:linear-gradient(45deg,#00ffd5,#00aaff);
+border:none;
+padding:14px 35px;
+border-radius:40px;
+cursor:pointer;
+font-weight:600;
+color:#000;
+transition:0.4s;
+box-shadow:0 0 20px rgba(0,255,213,0.4);
+}
+
+.btn:hover{
+transform:translateY(-5px);
+box-shadow:0 0 40px rgba(0,255,213,0.8);
+}
+
+section{
+padding:120px 30px;
+min-height:80vh;
+}
+
+h2{
+text-align:center;
+margin-bottom:40px;
+font-size:36px;
+}
+
+.grid{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.card{
+background:var(--glass);
+padding:35px;
+margin:20px;
+border-radius:25px;
+backdrop-filter:blur(30px);
+border:1px solid rgba(255,255,255,0.1);
+width:280px;
+transition:0.5s;
+box-shadow:var(--shadow);
+}
+
+.card:hover{
+transform:translateY(-15px) scale(1.05);
+}
+
+.fade{
+opacity:0;
+transform:translateY(60px);
+transition:1.2s ease;
+}
+
+.fade.show{
+opacity:1;
+transform:translateY(0);
+}
+
+footer{
+text-align:center;
+padding:30px;
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(10px);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div><b>Stats O'Locked</b></div>
+<div>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#team">Team</a>
+<a href="#events">Events</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<section id="home" class="hero">
+<div class="floating" style="left:10%;top:30%"></div>
+<div class="floating" style="right:10%;top:60%"></div>
+
+<h1>Stats O'Locked Club</h1>
+<p>A student-driven community focused on innovation, collaboration, creativity, and building impactful experiences together.</p>
+<button class="btn" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Explore</button>
+</section>
+
+<section id="about" class="fade">
+<h2>About Our Club</h2>
+<div class="grid">
+<div class="card"><h3>Innovation</h3><p>Exploring creative solutions and modern ideas.</p></div>
+<div class="card"><h3>Community</h3><p>Building strong collaborative student networks.</p></div>
+<div class="card"><h3>Growth</h3><p>Empowering members with skills and leadership.</p></div>
+</div>
+</section>
+
+<section id="team" class="fade">
+<h2>Our Team</h2>
+<div class="grid">
+<div class="card"><h3>Core Team</h3><p>Vision and strategic direction of the club.</p></div>
+<div class="card"><h3>Creative Team</h3><p>Design and branding excellence.</p></div>
+<div class="card"><h3>Technical Team</h3><p>Development and execution of ideas.</p></div>
+</div>
+</section>
+
+<section id="events" class="fade">
+<h2>Events</h2>
+<div class="grid">
+<div class="card"><h3>Workshops</h3><p>Hands-on learning experiences.</p></div>
+<div class="card"><h3>Tech Talks</h3><p>Industry insights and expert sessions.</p></div>
+<div class="card"><h3>Hackathons</h3><p>Creative problem-solving competitions.</p></div>
+</div>
+</section>
+
+<section id="contact" class="fade">
+<h2>Contact</h2>
+<div class="grid">
+<div class="card"><h3>Join Us</h3><p>Be part of the Stats O'Locked journey.</p></div>
+</div>
+</section>
+
+<footer>
+© 2026 Stats O'Locked Club
+</footer>
+
+<script>
+const faders=document.querySelectorAll('.fade');
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){entry.target.classList.add('show');}
+});
+});
+faders.forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
